@@ -86,7 +86,7 @@
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-xs);
   background: var(--color-surface-muted);
-  color: #475569;
+  color: var(--color-muted-text);
   font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
@@ -110,7 +110,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--color-border-soft);
-  color: #475569;
+  color: var(--color-muted-text);
   font-size: var(--text-xs);
   font-weight: 500;
   white-space: nowrap;
@@ -154,7 +154,7 @@
   z-index: 200;
   display: flex;
   justify-content: flex-end;
-  background: rgba(15, 23, 42, 0.42);
+  background: var(--color-overlay);
   animation: overlay-fade 0.18s ease;
 }
 
@@ -389,7 +389,7 @@
   justify-content: center;
   overflow-y: auto;
   padding: var(--space-5);
-  background: rgba(15, 23, 42, 0.45);
+  background: var(--color-overlay-strong);
   animation: overlay-fade 0.18s ease;
 }
 
@@ -506,7 +506,7 @@
 
 .form-input--error:focus {
   border-color: var(--color-red);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+  box-shadow: 0 0 0 3px var(--color-error-focus);
 }
 
 .form-error {

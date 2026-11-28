@@ -25,11 +25,15 @@
   --color-surface-muted: #f8fafc;
   --color-border: #e5e7eb;
   --color-border-soft: #f1f5f9;
+  --color-border-strong: #d1d5db;
+  --color-row-hover: #fafbfe;
+  --color-track: #eef0f4;
 
   /* Text */
   --color-text: #111827;
   --color-text-secondary: #6b7280;
   --color-text-tertiary: #94a3b8;
+  --color-muted-text: #475569;
 
   /* Sidebar */
   --color-sidebar: #1e1b4b;
@@ -40,6 +44,8 @@
   --color-accent: #6366f1;
   --color-accent-strong: #4f46e5;
   --color-accent-soft: #eef2ff;
+  --color-accent-soft-strong: rgba(99, 102, 241, 0.16);
+  --color-on-accent: #ffffff;
   --color-focus: rgba(99, 102, 241, 0.35);
 
   /* Status */
@@ -52,6 +58,7 @@
   --color-red: #dc2626;
   --color-red-soft: #fee2e2;
   --color-red-text: #b91c1c;
+  --color-error-focus: rgba(220, 38, 38, 0.18);
 
   /* Radius */
   --radius-xs: 6px;
@@ -64,7 +71,55 @@
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
 
+  --color-overlay: rgba(15, 23, 42, 0.42);
+  --color-overlay-strong: rgba(15, 23, 42, 0.48);
+
   color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-muted: #1e293b;
+  --color-border: #334155;
+  --color-border-soft: #273449;
+  --color-border-strong: #475569;
+  --color-row-hover: #1f2a3d;
+  --color-track: #334155;
+
+  --color-text: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-muted-text: #cbd5e1;
+
+  --color-sidebar: #0c0a23;
+  --color-sidebar-text: #a5b4fc;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.08);
+
+  --color-accent: #818cf8;
+  --color-accent-strong: #a5b4fc;
+  --color-accent-soft: rgba(99, 102, 241, 0.22);
+  --color-accent-soft-strong: rgba(129, 140, 248, 0.26);
+  --color-on-accent: #111827;
+  --color-focus: rgba(129, 140, 248, 0.4);
+
+  --color-green: #34d399;
+  --color-green-soft: rgba(16, 185, 129, 0.18);
+  --color-green-text: #6ee7b7;
+  --color-amber: #fbbf24;
+  --color-amber-soft: rgba(245, 158, 11, 0.18);
+  --color-amber-text: #fcd34d;
+  --color-red: #f87171;
+  --color-red-soft: rgba(239, 68, 68, 0.18);
+  --color-red-text: #fca5a5;
+  --color-error-focus: rgba(248, 113, 113, 0.25);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --color-overlay: rgba(2, 6, 23, 0.68);
+  --color-overlay-strong: rgba(2, 6, 23, 0.76);
 }
 
 *,

@@ -12,6 +12,10 @@
   z-index: 100;
 }
 
+.sidebar-overlay {
+  display: none;
+}
+
 .sidebar-logo {
   display: flex;
   align-items: center;
@@ -27,6 +31,33 @@
   font-weight: 700;
   letter-spacing: -0.3px;
   color: #fff;
+}
+
+.sidebar-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-sidebar-text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sidebar-close:hover {
+  background: var(--color-sidebar-hover);
+  color: #fff;
+}
+
+.sidebar-close:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 2px;
 }
 
 .sidebar-nav {
@@ -64,7 +95,7 @@
 .nav-item--active,
 .nav-item--active:hover {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .sidebar-footer {
@@ -80,34 +111,61 @@
 
 @media (max-width: 1100px) {
   .sidebar {
-    position: static;
-    width: 100%;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    overflow-x: auto;
+    width: 208px;
+    padding: 18px 12px;
   }
 
   .sidebar-logo {
-    border-bottom: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 0;
-    padding: 0 16px 0 0;
-    flex-shrink: 0;
-  }
-
-  .sidebar-nav {
-    flex-direction: row;
-    gap: 4px;
+    padding: 4px 8px 18px;
+    margin-bottom: 12px;
   }
 
   .nav-item {
-    padding: 8px 12px;
-    white-space: nowrap;
+    gap: 10px;
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: min(280px, 86vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease,
+      visibility 0.2s ease;
+    z-index: 210;
+  }
+
+  .sidebar--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    display: block;
+    z-index: 200;
+    background: var(--color-overlay-strong);
+    animation: sidebar-overlay-fade 0.18s ease;
+  }
+
+  .sidebar-close {
+    display: flex;
   }
 
   .sidebar-footer {
     display: none;
+  }
+}
+
+@keyframes sidebar-overlay-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }

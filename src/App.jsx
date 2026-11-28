@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Sidebar from "./components/Sidebar";
 import SummaryCards from "./components/SummaryCards";
 import WorkloadTable from "./components/WorkloadTable";
 import RecentTasks from "./components/RecentTasks";
 import TeamPage from "./components/TeamPage";
+import TasksPage from "./components/TasksPage";
+import { MenuIcon } from "./components/icons";
 import {
   buildMember,
   getCapacitySummary,
@@ -12,14 +14,47 @@ import {
   teamMembers,
   recentTasks,
 } from "./data/teamData";
+import SettingsPage from "./components/SettingsPage";
+import { initialTasks } from "./data/taskData";
 import "./App.css";
 
+const THEME_STORAGE_KEY = "teampulse-theme";
+const THEMES = ["light", "dark"];
+
+function getStoredTheme() {
+  if (typeof window === "undefined") return "light";
+
+  try {
+    const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return THEMES.includes(storedTheme) ? storedTheme : "light";
+  } catch {
+    return "light";
+  }
+}
+
 function App() {
-  const [activePage, setActivePage] = useState("dashboard");
+  const [activePage, setActivePage] = useState("team");
+  const [theme, setTheme] = useState(getStoredTheme);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [members, setMembers] = useState(() => teamMembers);
+  const [tasks, setTasks] = useState(() => initialTasks);
   const [workloadFilter, setWorkloadFilter] = useState("all");
   const [selectedMemberId, setSelectedMemberId] = useState(null);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      return undefined;
+    }
+
+    return undefined;
+  }, [theme]);
 
   const summaryStats = useMemo(() => getSummaryStats(members), [members]);
   const capacitySummary = useMemo(() => getCapacitySummary(members), [members]);
@@ -42,6 +77,18 @@ function App() {
       })),
     [members],
   );
+
+  function handleNavigate(page) {
+    setActivePage(page);
+  }
+
+  function openSidebar() {
+    setIsSidebarOpen(true);
+  }
+
+  function closeSidebar() {
+    setIsSidebarOpen(false);
+  }
 
   function handleSummarySelect(filter) {
     setWorkloadFilter((current) =>
@@ -89,12 +136,54 @@ function App() {
     });
   }
 
+  function handleReassignTask(taskId, assigneeId) {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === taskId ? { ...task, assigneeId } : task,
+      ),
+    );
+  }
+
+  function handleUpdateTaskStatus(taskId, status) {
+    setTasks((current) =>
+      current.map((task) => (task.id === taskId ? { ...task, status } : task)),
+    );
+  }
+
   return (
     <div className="app">
-      <Sidebar activePage={activePage} onNavigate={setActivePage} />
+      <Sidebar
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        isOpen={isSidebarOpen}
+        onClose={closeSidebar}
+      />
       <main className="app-main">
+        <div className="mobile-header">
+          <button
+            type="button"
+            className="menu-button"
+            onClick={openSidebar}
+            aria-label="Open navigation menu"
+            aria-expanded={isSidebarOpen}
+            aria-controls="main-sidebar"
+          >
+            <MenuIcon size={20} />
+          </button>
+          <span className="mobile-header__brand">TeamPulse</span>
+        </div>
+
         {activePage === "team" ? (
           <TeamPage members={members} onSaveMember={handleSaveMember} />
+        ) : activePage === "tasks" ? (
+          <TasksPage
+            tasks={tasks}
+            members={members}
+            onReassignTask={handleReassignTask}
+            onUpdateStatus={handleUpdateTaskStatus}
+          />
+        ) : activePage === "settings" ? (
+          <SettingsPage theme={theme} onThemeChange={setTheme} />
         ) : (
           <>
             <header className="page-header">

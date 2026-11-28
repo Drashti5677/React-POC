@@ -47,7 +47,7 @@ function MemberDrawer({ member, onClose, onEdit }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      {/* <aside
+      <aside
         className="drawer"
         role="dialog"
         aria-modal="true"
@@ -140,7 +140,7 @@ function MemberDrawer({ member, onClose, onEdit }) {
             Edit Member
           </button>
         </footer>
-      </aside> */}
+      </aside>
     </div>
   );
 }

@@ -10,6 +10,37 @@
   min-width: 0;
 }
 
+.mobile-header {
+  display: none;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.menu-button:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px var(--color-focus);
+}
+
 /* ---------- Page header ---------- */
 
 .page-header {
@@ -157,7 +188,7 @@
 }
 
 .data-table tbody tr:hover td {
-  background: #fafbfe;
+  background: var(--color-row-hover);
 }
 
 .data-table tbody tr.is-selected td {
@@ -229,7 +260,7 @@
   flex: 1;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: #eef0f4;
+  background: var(--color-track);
   overflow: hidden;
 }
 
@@ -280,13 +311,13 @@
 
 .button:hover {
   background: var(--color-surface-muted);
-  border-color: #d1d5db;
+  border-color: var(--color-border-strong);
 }
 
 .button--primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .button--primary:hover {
@@ -418,7 +449,7 @@
 }
 
 .select:hover {
-  border-color: #d1d5db;
+  border-color: var(--color-border-strong);
 }
 
 .select:focus {
@@ -458,7 +489,7 @@
 }
 
 .filter-chip__clear:hover {
-  background: rgba(99, 102, 241, 0.16);
+  background: var(--color-accent-soft-strong);
 }
 
 .filter-chip__clear:focus-visible {
@@ -482,13 +513,29 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  .app {
-    flex-direction: column;
+  .app-main {
+    margin-left: 208px;
+    padding: var(--space-6) var(--space-5) var(--space-8);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    width: 100%;
+    margin-left: 0;
   }
 
-  .app-main {
-    margin-left: 0;
-    padding: var(--space-6) var(--space-5) var(--space-8);
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .mobile-header__brand {
+    font-size: var(--text-md);
+    font-weight: 700;
+    color: var(--color-text);
   }
 }
 
